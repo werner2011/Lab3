@@ -34,6 +34,8 @@
             this.btnSaveCSV = new System.Windows.Forms.Button();
             this.btnLoadCSV = new System.Windows.Forms.Button();
             this.btnGraph = new System.Windows.Forms.Button();
+            this.btnSaveXml = new System.Windows.Forms.Button();
+            this.btnLoadXml = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvNeurons)).BeginInit();
             this.SuspendLayout();
             // 
@@ -92,17 +94,37 @@
             // 
             this.btnGraph.Location = new System.Drawing.Point(618, 552);
             this.btnGraph.Name = "btnGraph";
-            this.btnGraph.Size = new System.Drawing.Size(124, 30);
+            this.btnGraph.Size = new System.Drawing.Size(136, 41);
             this.btnGraph.TabIndex = 5;
             this.btnGraph.Text = "Pokaz_Graf";
             this.btnGraph.UseVisualStyleBackColor = true;
             this.btnGraph.Click += new System.EventHandler(this.btnGraph_Click);
+            // 
+            // btnSaveXml
+            // 
+            this.btnSaveXml.Location = new System.Drawing.Point(829, 512);
+            this.btnSaveXml.Name = "btnSaveXml";
+            this.btnSaveXml.Size = new System.Drawing.Size(131, 48);
+            this.btnSaveXml.TabIndex = 6;
+            this.btnSaveXml.Text = "Zapisz_XML ";
+            this.btnSaveXml.UseVisualStyleBackColor = true;
+            // 
+            // btnLoadXml
+            // 
+            this.btnLoadXml.Location = new System.Drawing.Point(829, 600);
+            this.btnLoadXml.Name = "btnLoadXml";
+            this.btnLoadXml.Size = new System.Drawing.Size(131, 42);
+            this.btnLoadXml.TabIndex = 7;
+            this.btnLoadXml.Text = "Odczyt_XML";
+            this.btnLoadXml.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1452, 757);
+            this.Controls.Add(this.btnLoadXml);
+            this.Controls.Add(this.btnSaveXml);
             this.Controls.Add(this.btnGraph);
             this.Controls.Add(this.btnLoadCSV);
             this.Controls.Add(this.btnSaveCSV);
@@ -124,6 +146,8 @@
         private System.Windows.Forms.Button btnSaveCSV;
         private System.Windows.Forms.Button btnLoadCSV;
         private System.Windows.Forms.Button btnGraph;
+        private System.Windows.Forms.Button btnSaveXml;
+        private System.Windows.Forms.Button btnLoadXml;
     }
 }
 
