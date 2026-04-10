@@ -20,7 +20,6 @@ namespace Lab3
         {
             InitializeComponent();
             btnSaveXml.Click += btnSaveXml_Click;
-            btnLoadXml.Click += btnLoadXml_Click;
             Form1_Load();
         }
 
@@ -317,29 +316,6 @@ namespace Lab3
 
             MessageBox.Show("Zapisano dane do XML.");
         }
-
-        private void LoadFromXml(string filePath)
-        {
-            XmlSerializer serializer = new XmlSerializer(typeof(List<Neuron>));
-
-            using (FileStream fs = new FileStream(filePath, FileMode.Open))
-            {
-                List<Neuron> loaded = (List<Neuron>)serializer.Deserialize(fs);
-
-                _neurons.Clear();
-                foreach (Neuron neuron in loaded)
-                {
-                    _neurons.Add(neuron);
-                }
-
-                if (_neurons.Count > 0)
-                    ID = _neurons.Max(n => n.ID) + 1;
-                else
-                    ID = 1;
-            }
-
-            MessageBox.Show("Wczytano dane z XML.");
-        }
         private void btnSaveXml_Click(object sender, EventArgs e)
         {
             using (SaveFileDialog saveDialog = new SaveFileDialog())
@@ -356,25 +332,6 @@ namespace Lab3
                     catch (Exception ex)
                     {
                         MessageBox.Show("Błąd zapisu XML:\n" + ex.Message);
-                    }
-                }
-            }
-        }
-        private void btnLoadXml_Click(object sender, EventArgs e)
-        {
-            using (OpenFileDialog openDialog = new OpenFileDialog())
-            {
-                openDialog.Filter = "XML (*.xml)|*.xml";
-
-                if (openDialog.ShowDialog() == DialogResult.OK)
-                {
-                    try
-                    {
-                        LoadFromXml(openDialog.FileName);
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Błąd odczytu XML:\n" + ex.Message);
                     }
                 }
             }

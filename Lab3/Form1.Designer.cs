@@ -35,7 +35,6 @@
             this.btnLoadCSV = new System.Windows.Forms.Button();
             this.btnGraph = new System.Windows.Forms.Button();
             this.btnSaveXml = new System.Windows.Forms.Button();
-            this.btnLoadXml = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvNeurons)).BeginInit();
             this.SuspendLayout();
             // 
@@ -109,21 +108,11 @@
             this.btnSaveXml.Text = "Zapisz_XML ";
             this.btnSaveXml.UseVisualStyleBackColor = true;
             // 
-            // btnLoadXml
-            // 
-            this.btnLoadXml.Location = new System.Drawing.Point(829, 600);
-            this.btnLoadXml.Name = "btnLoadXml";
-            this.btnLoadXml.Size = new System.Drawing.Size(131, 42);
-            this.btnLoadXml.TabIndex = 7;
-            this.btnLoadXml.Text = "Odczyt_XML";
-            this.btnLoadXml.UseVisualStyleBackColor = true;
-            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1452, 757);
-            this.Controls.Add(this.btnLoadXml);
             this.Controls.Add(this.btnSaveXml);
             this.Controls.Add(this.btnGraph);
             this.Controls.Add(this.btnLoadCSV);
@@ -147,7 +136,6 @@
         private System.Windows.Forms.Button btnLoadCSV;
         private System.Windows.Forms.Button btnGraph;
         private System.Windows.Forms.Button btnSaveXml;
-        private System.Windows.Forms.Button btnLoadXml;
     }
 }
 
