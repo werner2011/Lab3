@@ -34,6 +34,7 @@
             this.btnSaveCSV = new System.Windows.Forms.Button();
             this.btnLoadCSV = new System.Windows.Forms.Button();
             this.btnGraph = new System.Windows.Forms.Button();
+            this.btnSavejson = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvNeurons)).BeginInit();
             this.SuspendLayout();
             // 
@@ -98,11 +99,21 @@
             this.btnGraph.UseVisualStyleBackColor = true;
             this.btnGraph.Click += new System.EventHandler(this.btnGraph_Click);
             // 
+            // btnSavejson
+            // 
+            this.btnSavejson.Location = new System.Drawing.Point(873, 536);
+            this.btnSavejson.Name = "btnSavejson";
+            this.btnSavejson.Size = new System.Drawing.Size(151, 35);
+            this.btnSavejson.TabIndex = 6;
+            this.btnSavejson.Text = "Zapisz_JSON";
+            this.btnSavejson.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1452, 757);
+            this.Controls.Add(this.btnSavejson);
             this.Controls.Add(this.btnGraph);
             this.Controls.Add(this.btnLoadCSV);
             this.Controls.Add(this.btnSaveCSV);
@@ -124,6 +135,7 @@
         private System.Windows.Forms.Button btnSaveCSV;
         private System.Windows.Forms.Button btnLoadCSV;
         private System.Windows.Forms.Button btnGraph;
+        private System.Windows.Forms.Button btnSavejson;
     }
 }
 

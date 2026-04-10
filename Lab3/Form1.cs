@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using System.Windows.Forms;
 namespace Lab3
 {
@@ -18,6 +19,7 @@ namespace Lab3
         public Form1()
         {
             InitializeComponent();
+            btnSavejson.Click += btnSavejson_Click;
             Form1_Load();
         }
 
@@ -301,6 +303,35 @@ namespace Lab3
 
             result.Add(current.ToString());
             return result;
+        }
+        private void SaveToJson(string filePath)
+        {
+            List<Neuron> neuronsToSave = _neurons.ToList();
+
+            string json = JsonConvert.SerializeObject(neuronsToSave, Formatting.Indented);
+            File.WriteAllText(filePath, json, Encoding.UTF8);
+
+            MessageBox.Show("Zapisano dane do JSON.");
+        }
+        private void btnSavejson_Click(object sender, EventArgs e)
+        {
+            using (SaveFileDialog saveDialog = new SaveFileDialog())
+            {
+                saveDialog.Filter = "JSON (*.json)|*.json";
+                saveDialog.FileName = "neurony.json";
+
+                if (saveDialog.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        SaveToJson(saveDialog.FileName);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Bład zapisu JSON:\n" + ex.Message);
+                    }
+                }
+            }
         }
     }
 }
